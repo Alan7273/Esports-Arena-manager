@@ -51,6 +51,7 @@ services:
     restart: unless-stopped
     depends_on: [eureka]
     environment:
+      CORS_ORIGENES: "http://localhost:5173,https://*.vercel.app"
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka:8761/eureka/
       EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
       JWT_SECRET: ${JWT_SECRET}

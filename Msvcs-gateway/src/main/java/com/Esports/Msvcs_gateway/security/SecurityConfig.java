@@ -58,15 +58,19 @@ public class SecurityConfig {
         return converter;
     }
 
-    @Bean
+    @Value("${cors.origenes}")
+    private String[] origenes;
+
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration cfg = new CorsConfiguration();
-        cfg.setAllowedOrigins(List.of("http://localhost:5173"));
-        cfg.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
-        cfg.setAllowedHeaders(List.of("Authorization", "Content-Type"));
-        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", cfg);
-        return source;
+    cfg.setAllowedOriginPatterns(List.of(origenes));     // acepta patrones como https://*.vercel.app
+    cfg.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+    cfg.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+    cfg.setAllowPrivateNetwork(true);                    // permite que una página pública llame a localhost
+    cfg.setMaxAge(3600L);                                // el navegador recuerda el permiso 1 hora
+    UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+    source.registerCorsConfiguration("/**", cfg);
+    return source;
     }
 
     @Bean

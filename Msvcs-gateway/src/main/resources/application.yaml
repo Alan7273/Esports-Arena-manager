@@ -177,3 +177,5 @@ springdoc:
 # CLAVE SECRETA JWT: la MISMA que en msvc-usuarios y en los 11 microservicios. El gateway la usa para validar.
 jwt:
   secret: ${JWT_SECRET:EsportsArenaManagerClaveSecretaJWT2026!}
+cors:
+  origenes: ${CORS_ORIGENES:http://localhost:5173,https://esports-arena.vercel.app}
